@@ -1,30 +1,57 @@
 # World Cup Intelligence Hub
 
-## Tecnologias
+
+## Technologies
 
 - Python
 - Pandas
 - Requests
+- Playwright
 - python-dotenv
 
-## Estrutura
+## Structure
 
-- Gateway
-- Transformer
-- Cleaner
-- Analyzer
+├── data/
+│   ├── world_cup_matches.json
+│   └── fifa_ranking.csv
+│
+├── reports/
+│   └── world_cup_analysis_report.txt
+│
+├── api_football_gateway.py
+├── match_data_transformer.py
+├── match_data_cleaner.py
+├── match_data_analyzer.py
+├── fifa_ranking_scraper.py
+├── main.py
+├── requirements.txt
+└── README.md
 
-## Funcionalidades implementadas
+## Features
 
-- Consumo da API
-- Transformação para DataFrame
-- Limpeza dos dados
-- Estatísticas
-- Relatório
+### Task 1 - World Cup Match Analysis
 
-## Próximos passos
+- API data consumption
+- JSON transformation into Pandas DataFrame
+- Data validation and cleaning
+- Match statistics generation
+- Top 5 teams by number of wins
+- Analysis report generation
 
-- Scraping FIFA
-- Banco de dados
-- IA
-- Docker
+### Task 2 - FIFA Ranking Web Scraping
+
+- Browser automation with Playwright
+- Navigation to FIFA World Ranking
+- Cookie banner handling
+- Top 10 ranking extraction
+- CSV export
+
+## Next Steps
+
+- Relational database integration (SQLite/PostgreSQL)
+- Idempotent persistence
+- LLM integration
+- Docker support
+- Clean Architecture refactoring
+- Logging
+- Exception handling
