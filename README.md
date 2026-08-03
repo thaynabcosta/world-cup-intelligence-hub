@@ -216,7 +216,7 @@ playwright install
 Start container
 
 ```bash
-docker compose up -d db
+docker compose up --build
 ```
 
 Verify container
