@@ -171,7 +171,7 @@ PostgreSQL
 Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/thaynabcosta/world-cup-intelligence-hub.git>
 
 cd Desafio-Tecnico-FPF
 ```
