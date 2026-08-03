@@ -3,7 +3,7 @@ import os
 import psycopg
 from dotenv import load_dotenv
 
-def main():
+def initialize_database():
 
     load_dotenv()
 
@@ -41,5 +41,4 @@ def main():
     connection.close()
 
 if __name__ == "__main__":
-    main()
-    
+    initialize_database()

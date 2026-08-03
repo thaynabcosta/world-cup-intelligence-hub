@@ -1,8 +1,8 @@
 import pandas as pd
-from match_data_cleaner import main as clean_matches
+from match_data_cleaner import clean_match_data
 
-def main():
-    df = clean_matches().copy()
+def analyze_match_data():
+    df = clean_match_data().copy()
     df["total_goals"] = df["home_goals"] + df["away_goals"]
     match_total = len(df["fixture_id"])
 
@@ -74,6 +74,8 @@ def main():
     with open("reports/world_cup_analysis_report.txt", "w", encoding="utf-8") as file:
         file.write(report)
 
+    return wins_teams_df
+
 if __name__ == "__main__":
-    main()
+    wins_teams_df = analyze_match_data()
 

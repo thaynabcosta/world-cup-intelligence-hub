@@ -1,7 +1,7 @@
 import pandas as pd
 import json
 
-def main():
+def transform_match_data():
     with open('data/world_cup_matches.json', 'r', encoding='utf-8') as f:
         match_data = json.load(f)
 
@@ -27,5 +27,4 @@ def main():
     return match_data_transformed
 
 if __name__ == "__main__":
-    match_data_transformed = main()
-    
+    match_data_transformed = transform_match_data()

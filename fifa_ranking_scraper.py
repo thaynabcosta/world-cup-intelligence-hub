@@ -1,7 +1,7 @@
 from playwright.sync_api import Page, sync_playwright
 import csv
 
-def main():
+def scrape_fifa_ranking():
 
     def run(page: Page) -> None:
         page.goto("https://inside.fifa.com/pt/fifa-rankings/world-ranking", wait_until="domcontentloaded")
@@ -51,4 +51,4 @@ def main():
         browser.close()
 
 if __name__ == "__main__":
-    main()
+    scrape_fifa_ranking()

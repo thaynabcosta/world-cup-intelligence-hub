@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 import json
 import time
 
-def main():
+def fetch_world_cup_matches():
     load_dotenv()
 
     API_KEY = os.getenv("API_KEY")
@@ -41,4 +41,4 @@ def main():
         json.dump(matches, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
-    main()
+    fetch_world_cup_matches()

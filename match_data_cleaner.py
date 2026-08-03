@@ -1,8 +1,8 @@
-from match_data_transformer import main as transform_matches
+from match_data_transformer import transform_match_data
 
-def main():
+def clean_match_data():
 
-    match_data_transformed = transform_matches()
+    match_data_transformed = transform_match_data()
     df_copy = match_data_transformed.copy()
     df_copy = df_copy.drop_duplicates(subset=['fixture_id'], keep='first')
     valid_match_statuses = ["FT", "PEN"]
@@ -18,4 +18,4 @@ def main():
     return df_clean
 
 if __name__ == "__main__":
-    main()
+    clean_match_data()

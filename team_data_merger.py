@@ -1,14 +1,15 @@
 import pandas as pd
 
-from match_data_analyzer import wins_teams_df
+from match_data_analyzer import analyze_match_data
 
 import os
 
 import psycopg
 from dotenv import load_dotenv
 
-def main():
+def merge_team_data():
 
+    wins_teams_df = analyze_match_data()
     ranking_df = pd.read_csv("data/fifa_ranking.csv")
 
     ranking_df = ranking_df.rename(
@@ -91,4 +92,4 @@ def main():
     print(f"\n{len(team_statistics_df)} registros sincronizados com sucesso!")
 
 if __name__ == "__main__":
-    main()
+    merge_team_data()
