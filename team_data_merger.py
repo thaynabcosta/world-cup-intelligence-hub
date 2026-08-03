@@ -10,9 +10,9 @@ from dotenv import load_dotenv
 def merge_team_data():
 
     wins_teams_df = analyze_match_data()
-    ranking_df = pd.read_csv("data/fifa_ranking.csv")
+    fifa_ranking_df = pd.read_csv("data/fifa_ranking.csv")
 
-    ranking_df = ranking_df.rename(
+    fifa_ranking_df = fifa_ranking_df.rename(
         columns={
             "Team": "ranking_team",
             "Points": "ranking_points"
@@ -35,20 +35,20 @@ def merge_team_data():
         "México": "Mexico",
     }
 
-    ranking_df["team"] = ranking_df["ranking_team"].replace(team_name_mapping)
+    fifa_ranking_df["team"] = fifa_ranking_df["ranking_team"].replace(team_name_mapping)
 
-    team_statistics_df = wins_teams_df.merge(
-        ranking_df[["team", "ranking_points"]],
+    merged_team_statistics_df = wins_teams_df.merge(
+        fifa_ranking_df[["team", "ranking_points"]],
         on="team",
         how="inner"
     )
 
-    team_statistics_df = team_statistics_df[
+    merged_team_statistics_df = merged_team_statistics_df[
         ["team", "wins", "ranking_points"]
     ]
 
     print("\nDados cruzados:")
-    print(team_statistics_df)
+    print(merged_team_statistics_df)
 
     load_dotenv()
 
@@ -62,7 +62,7 @@ def merge_team_data():
 
     cursor = connection.cursor()
 
-    for _, row in team_statistics_df.iterrows():
+    for _, row in merged_team_statistics_df.iterrows():
         cursor.execute(
             """
             INSERT INTO team_statistics (
@@ -89,7 +89,7 @@ def merge_team_data():
     cursor.close()
     connection.close()
 
-    print(f"\n{len(team_statistics_df)} registros sincronizados com sucesso!")
+    print(f"\n{len(merged_team_statistics_df)} registros sincronizados com sucesso!")
 
 if __name__ == "__main__":
     merge_team_data()

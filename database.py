@@ -7,7 +7,7 @@ def initialize_database():
 
     load_dotenv()
 
-    connection = psycopg.connect(
+    database_connection = psycopg.connect(
         dbname=os.getenv("POSTGRES_DB"),
         user=os.getenv("POSTGRES_USER"),
         password=os.getenv("POSTGRES_PASSWORD"),
@@ -15,9 +15,9 @@ def initialize_database():
         port=os.getenv("POSTGRES_PORT"),
     )
 
-    cursor = connection.cursor()
+    database_cursor = database_connection.cursor()
 
-    cursor.execute("""
+    database_cursor.execute("""
     CREATE TABLE IF NOT EXISTS team_statistics (
 
         id SERIAL PRIMARY KEY,
@@ -33,12 +33,12 @@ def initialize_database():
     );
     """)
 
-    connection.commit()
+    database_connection.commit()
 
     print("Tabela criada com sucesso!")
 
-    cursor.close()
-    connection.close()
+    database_cursor.close()
+    database_connection.close()
 
 if __name__ == "__main__":
     initialize_database()

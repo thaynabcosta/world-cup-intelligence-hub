@@ -2,34 +2,34 @@ import pandas as pd
 from match_data_cleaner import clean_match_data
 
 def analyze_match_data():
-    df = clean_match_data().copy()
-    df["total_goals"] = df["home_goals"] + df["away_goals"]
-    match_total = len(df["fixture_id"])
+    cleaned_matches = clean_match_data().copy()
+    cleaned_matches["total_goals"] = cleaned_matches["home_goals"] + cleaned_matches["away_goals"]
+    total_matches = len(cleaned_matches["fixture_id"])
 
-    print(f"Total de partidas: {match_total}")
+    print(f"Total de partidas: {total_matches}")
 
-    goals_total = df["total_goals"].sum()
-    print(f"Total de gols: {goals_total}")
+    total_goals = cleaned_matches["total_goals"].sum()
+    print(f"Total de gols: {total_goals}")
 
-    average_goals_per_match = df["total_goals"].mean()
+    average_goals_per_match = cleaned_matches["total_goals"].mean()
     print(f"Média de gols por partida: {average_goals_per_match:.2f}")
 
 
-    df['winner_team'] = None
+    cleaned_matches['winner_team'] = None
 
-    df.loc[df['home_winner'] == True, 'winner_team'] = df['home_team']
-    df.loc[df['away_winner'] == True, 'winner_team'] = df['away_team']
+    cleaned_matches.loc[cleaned_matches['home_winner'] == True, 'winner_team'] = cleaned_matches['home_team']
+    cleaned_matches.loc[cleaned_matches['away_winner'] == True, 'winner_team'] = cleaned_matches['away_team']
 
-    wins_teams = df['winner_team'].value_counts()
+    team_wins = cleaned_matches['winner_team'].value_counts()
 
     print("Total de vitórias por time:")
-    print(wins_teams)
+    print(team_wins)
 
-    wins_teams_df = wins_teams.reset_index()
-    wins_teams_df.columns = ['team', 'wins']
+    team_wins_dataframe = team_wins.reset_index()
+    team_wins_dataframe.columns = ['team', 'wins']
 
-    wins_teams_df = wins_teams_df.sort_values(by=['wins', 'team'], ascending=[False, True])
-    top_five_teams = wins_teams_df.head(5)
+    team_wins_dataframe = team_wins_dataframe.sort_values(by=['wins', 'team'], ascending=[False, True])
+    top_five_teams = team_wins_dataframe.head(5)
     print("Top 5 times maiores vencedores de partidas: ")
     print(top_five_teams)
 
@@ -46,8 +46,8 @@ def analyze_match_data():
     GENERAL STATISTICS
     ──────────────────────────────────────────────────────────────
 
-    Total Matches:              {match_total}
-    Total Goals:                {goals_total}
+    Total Matches:              {total_matches}
+    Total Goals:                {total_goals}
     Average Goals per Match:    {average_goals_per_match:.2f}
 
     ──────────────────────────────────────────────────────────────
@@ -60,9 +60,9 @@ def analyze_match_data():
     DATA VALIDATION
     ──────────────────────────────────────────────────────────────
 
-    Wins Recorded:              {wins_teams.sum()}
-    Draws:                      {df["winner_team"].isna().sum()}
-    Matches Analyzed:           {match_total}
+    Wins Recorded:              {team_wins.sum()}
+    Draws:                      {cleaned_matches["winner_team"].isna().sum()}
+    Matches Analyzed:           {total_matches}
 
     ════════════════════════════════════════════════════════════════
     Generated with Python + Pandas
@@ -74,8 +74,8 @@ def analyze_match_data():
     with open("reports/world_cup_analysis_report.txt", "w", encoding="utf-8") as file:
         file.write(report)
 
-    return wins_teams_df
+    return team_wins_dataframe
 
 if __name__ == "__main__":
-    wins_teams_df = analyze_match_data()
+    team_wins_df = analyze_match_data()
 
