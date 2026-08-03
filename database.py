@@ -1,0 +1,39 @@
+import os
+
+import psycopg
+from dotenv import load_dotenv
+
+load_dotenv()
+
+connection = psycopg.connect(
+    dbname=os.getenv("POSTGRES_DB"),
+    user=os.getenv("POSTGRES_USER"),
+    password=os.getenv("POSTGRES_PASSWORD"),
+    host=os.getenv("POSTGRES_HOST"),
+    port=os.getenv("POSTGRES_PORT"),
+)
+
+cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS team_statistics (
+
+    id SERIAL PRIMARY KEY,
+
+    team VARCHAR(100) UNIQUE NOT NULL,
+
+    wins INTEGER NOT NULL,
+
+    ranking_points DECIMAL(10,2) NOT NULL,
+
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+);
+""")
+
+connection.commit()
+
+print("Tabela criada com sucesso!")
+
+cursor.close()
+connection.close()
